@@ -4,7 +4,8 @@ import { TransactionType } from "@/types";
 export function useDataOperations(state, dispatch) {
   // Import data (partial)
   const importData = (data) => {
-    dispatch({ type: "IMPORT_DATA", payload: data });
+    if (data.categories) dispatch({ type: "IMPORT_CATEGORIES", payload: data.categories });
+    if (data.transactions) dispatch({ type: "IMPORT_TRANSACTIONS", payload: data.transactions });
   };
 
   // Replace all data
