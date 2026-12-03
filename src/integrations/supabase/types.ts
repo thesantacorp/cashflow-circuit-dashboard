@@ -22,6 +22,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by?: string | null
@@ -49,6 +50,7 @@ export type Database = {
           user_email: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category_id: string
@@ -81,6 +83,7 @@ export type Database = {
           type: string
           user_email: string
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           color?: string | null
@@ -113,6 +116,7 @@ export type Database = {
           live_project_link: string | null
           name: string
         }
+        ComputedFields: never
         Insert: {
           countdown_timer: string
           created_at?: string
@@ -149,6 +153,7 @@ export type Database = {
           id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           backup_approved?: boolean | null
@@ -186,6 +191,7 @@ export type Database = {
           type: string
           user_email: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category_id?: string | null
@@ -215,26 +221,27 @@ export type Database = {
       user_backups: {
         Row: {
           backup_date: string
-          categories_data: Json
+          categories_data: NonNullable<Json>
           created_at: string
           id: string
-          transactions_data: Json
+          transactions_data: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           backup_date?: string
-          categories_data?: Json
+          categories_data?: NonNullable<Json>
           created_at?: string
           id?: string
-          transactions_data?: Json
+          transactions_data?: NonNullable<Json>
           user_id: string
         }
         Update: {
           backup_date?: string
-          categories_data?: Json
+          categories_data?: NonNullable<Json>
           created_at?: string
           id?: string
-          transactions_data?: Json
+          transactions_data?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
@@ -246,6 +253,7 @@ export type Database = {
           id: number
           uuid: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -268,6 +276,7 @@ export type Database = {
           user_id: string | null
           vote_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
