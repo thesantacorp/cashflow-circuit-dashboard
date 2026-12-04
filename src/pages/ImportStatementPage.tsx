@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Upload, FileText, Check, Loader2, Trash2 } from "lucide-react";
+import { Upload, FileText, FileSpreadsheet, Check, Loader2, Trash2 } from "lucide-react";
 import { useTransactions } from "@/context/transaction";
 import { useCurrency } from "@/context/CurrencyContext";
 import { useToast } from "@/hooks/use-toast";
@@ -163,9 +163,20 @@ const ImportStatementPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-orange-600">Import Bank Statement</h1>
-        <p className="text-muted-foreground">Upload a PDF bank statement to extract and categorize transactions automatically.</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold text-orange-600">Import Bank Statement</h1>
+          <p className="text-muted-foreground">Upload a PDF bank statement to extract and categorize transactions automatically.</p>
+        </div>
+        <Button variant="outline" asChild className="shrink-0">
+          <a
+            href="/downloads/Stackd_Transaction_Import_Template.xlsx"
+            download="Stackd_Transaction_Import_Template.xlsx"
+          >
+            <FileSpreadsheet className="h-4 w-4" />
+            Download Excel Template
+          </a>
+        </Button>
       </div>
 
       <Card>
